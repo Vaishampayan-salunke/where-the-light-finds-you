@@ -368,6 +368,32 @@ input:focus-visible {
   border-color: rgba(99, 68, 44, 0.65);
 }
 
+/* Discreet vintage footer */
+.site-footer {
+  width: 100%;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  color: rgba(248, 232, 200, 0.72);
+  text-shadow: 0 1px 10px rgba(20, 12, 6, 0.65);
+  z-index: 26;
+  pointer-events: none;
+}
+
+.site-footer--fixed {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: max(0.55rem, env(safe-area-inset-bottom));
+}
+
+.site-footer--flow {
+  position: relative;
+  padding: 0 1rem 1.75rem;
+  margin-top: -2rem;
+}
+
 /* Visually hidden helper for a11y */
 .sr-only {
   position: absolute;

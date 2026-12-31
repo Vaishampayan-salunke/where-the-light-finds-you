@@ -237,7 +237,7 @@ export function FinalMeadow({
           justifyContent: 'center',
           gap: '0.7rem',
           marginTop: '1.6rem',
-          paddingBottom: '0.5rem',
+          paddingBottom: '1.85rem',
         }}
       >
         <button type="button" onClick={onReadAgain} className="vintage-btn vintage-btn--parchment">

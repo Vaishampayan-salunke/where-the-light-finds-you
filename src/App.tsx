@@ -81,6 +81,15 @@ export function App() {
             )}
           </AnimatePresence>
         </main>
+
+        {/* Discreet keepsake footer */}
+        {(scene === 'messenger' || scene === 'letter' || scene === 'meadow') && (
+          <footer
+            className={`site-footer no-print ${scene === 'letter' ? 'site-footer--flow' : 'site-footer--fixed'}`}
+          >
+            Built by Vaishampayan <span aria-label="white heart">🤍</span>
+          </footer>
+        )}
       </div>
     </MotionConfig>
   );
