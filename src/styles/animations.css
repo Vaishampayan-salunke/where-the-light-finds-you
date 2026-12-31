@@ -1,0 +1,209 @@
+/* Organic ambient animations — transform & opacity only */
+
+@keyframes breezeSwayLeft {
+  0%, 100% {
+    transform: rotate(-3deg) translate3d(0, 0, 0);
+  }
+  30% {
+    transform: rotate(2.4deg) translate3d(3px, -2px, 0);
+  }
+  65% {
+    transform: rotate(-0.8deg) translate3d(-2px, 1px, 0);
+  }
+}
+
+@keyframes breezeSwayRight {
+  0%, 100% {
+    transform: rotate(2.8deg) translate3d(0, 0, 0);
+  }
+  40% {
+    transform: rotate(-2.5deg) translate3d(-3px, -2px, 0);
+  }
+  72% {
+    transform: rotate(1.1deg) translate3d(2px, 1px, 0);
+  }
+}
+
+@keyframes sunlitDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0.62;
+  }
+  50% {
+    transform: translate3d(3%, 2%, 0) rotate(2.5deg);
+    opacity: 0.85;
+  }
+}
+
+@keyframes mistFloat {
+  0% {
+    transform: translate3d(-4%, 0, 0);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translate3d(4%, -1.5%, 0);
+    opacity: 0.42;
+  }
+  100% {
+    transform: translate3d(-4%, 0, 0);
+    opacity: 0.25;
+  }
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes grassSway {
+  0%, 100% {
+    transform: skewX(-2deg);
+  }
+  50% {
+    transform: skewX(3deg);
+  }
+}
+
+@keyframes butterflyFlutter {
+  0%, 100% {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(0.32);
+  }
+}
+
+@keyframes catLegSwingLeft {
+  0%, 100% {
+    transform: rotate(-9deg);
+  }
+  50% {
+    transform: rotate(11deg);
+  }
+}
+
+@keyframes catLegSwingRight {
+  0%, 100% {
+    transform: rotate(11deg);
+  }
+  50% {
+    transform: rotate(-9deg);
+  }
+}
+
+@keyframes catEarTwitch {
+  0%, 84%, 100% {
+    transform: rotate(0deg);
+  }
+  88% {
+    transform: rotate(-10deg);
+  }
+  92% {
+    transform: rotate(4deg);
+  }
+  95% {
+    transform: rotate(-5deg);
+  }
+}
+
+@keyframes catBlink {
+  0%, 92%, 100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.08);
+  }
+}
+
+@keyframes catWave {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-22deg);
+  }
+  50% {
+    transform: rotate(8deg);
+  }
+  75% {
+    transform: rotate(-18deg);
+  }
+}
+
+@keyframes catTailWag {
+  0%, 100% {
+    transform: rotate(-8deg);
+  }
+  50% {
+    transform: rotate(14deg);
+  }
+}
+
+@keyframes subtlePulse {
+  0%, 100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.sway-left {
+  transform-origin: 50% 96%;
+  animation: breezeSwayLeft 7.2s ease-in-out infinite;
+}
+
+.sway-right {
+  transform-origin: 50% 96%;
+  animation: breezeSwayRight 8.4s ease-in-out infinite;
+}
+
+.sunlit-drift {
+  animation: sunlitDrift 14s ease-in-out infinite;
+}
+
+.mist-drift {
+  animation: mistFloat 18s ease-in-out infinite;
+}
+
+.envelope-float {
+  animation: gentleFloat 5.6s ease-in-out infinite;
+}
+
+.grass-sway {
+  transform-origin: bottom center;
+  animation: grassSway 5.4s ease-in-out infinite;
+}
+
+.tap-pulse {
+  animation: subtlePulse 2.8s ease-in-out infinite;
+}
+
+/* Pause expensive animations when page is hidden */
+.paused-animations *,
+.paused-animations *::before,
+.paused-animations *::after {
+  animation-play-state: paused !important;
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .sway-left,
+  .sway-right,
+  .sunlit-drift,
+  .mist-drift,
+  .envelope-float,
+  .grass-sway,
+  .tap-pulse,
+  .butterfly-wing {
+    animation: none !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}

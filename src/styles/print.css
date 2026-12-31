@@ -1,0 +1,111 @@
+/* Dedicated print / Save-as-PDF keepsake stylesheet */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm 14mm 16mm 14mm;
+  }
+
+  html,
+  body {
+    background: #f5e8cf !important;
+    color: #503823 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print,
+  .film-grain,
+  .desk-surface,
+  .desk-vignette,
+  .meadow-surface,
+  .light-rays,
+  .particles-canvas,
+  .butterfly-layer,
+  .sunflower-layer,
+  .scene-controls,
+  .skip-btn,
+  .letter-footer-actions,
+  .sunflower-tip-note {
+    display: none !important;
+  }
+
+  .print-only-letter {
+    display: block !important;
+  }
+
+  .letter-scene-container {
+    min-height: auto !important;
+    padding: 0 !important;
+    display: block !important;
+  }
+
+  .letter-layout {
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: block !important;
+  }
+
+  .parchment-sheet {
+    box-shadow: none !important;
+    border: 1px solid #c9b08a !important;
+    background: #f6ebd5 !important;
+    border-radius: 2px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    page-break-inside: auto;
+  }
+
+  .parchment-sheet::before,
+  .parchment-sheet::after {
+    display: none !important;
+  }
+
+  .parchment-deckle {
+    border: 1px solid rgba(99, 68, 44, 0.25) !important;
+    padding: 12mm 13mm !important;
+  }
+
+  .letter-date {
+    color: #6e5239 !important;
+    font-size: 11pt !important;
+  }
+
+  .letter-salutation {
+    color: #503823 !important;
+    font-size: 28pt !important;
+  }
+
+  .letter-paragraph {
+    color: #462f1c !important;
+    font-size: 13.5pt !important;
+    line-height: 1.55 !important;
+    opacity: 1 !important;
+    transform: none !important;
+    page-break-inside: avoid;
+    margin-bottom: 0.7em !important;
+  }
+
+  .letter-closing-block {
+    page-break-inside: avoid;
+    margin-top: 1.2em !important;
+  }
+
+  .letter-signature-text {
+    color: #503823 !important;
+    font-size: 32pt !important;
+  }
+
+  .letter-postscript {
+    color: #63442c !important;
+    font-size: 11.5pt !important;
+    page-break-inside: avoid;
+  }
+}
+
+.print-only-letter {
+  display: none;
+}
