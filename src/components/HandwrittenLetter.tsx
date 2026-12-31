@@ -13,16 +13,133 @@ interface HandwrittenLetterProps {
  */
 export function HandwrittenLetter({ reducedMotion = false }: HandwrittenLetterProps) {
   return (
-    <article
-      className="parchment-sheet"
-      aria-label="A New Year letter for Bhumii"
-      style={{
-        width: '100%',
-        maxWidth: '660px',
-        margin: '0 auto',
-      }}
-    >
-      <div className="parchment-deckle">
+    <div className="parchment-stack">
+      <div className="parchment-lace-peek no-print" aria-hidden="true" />
+      <article
+        className="parchment-sheet"
+        aria-label="A New Year letter for Bhumii"
+        style={{
+          width: '100%',
+          maxWidth: '676px',
+          margin: '0 auto',
+        }}
+      >
+        {/* Delicate dried lavender & wild chamomile corner sprig inspired by 3rd reference photo */}
+        <svg
+          className="no-print"
+          aria-hidden="true"
+          viewBox="0 0 180 150"
+          style={{
+            position: 'absolute',
+            top: '-4px',
+            right: '-6px',
+            width: 'clamp(112px, 24vw, 158px)',
+            height: 'auto',
+            pointerEvents: 'none',
+            zIndex: 4,
+            opacity: 0.9,
+            filter: 'drop-shadow(2px 6px 8px rgba(48, 30, 14, 0.26))',
+          }}
+        >
+          {/* Dried lavender stems */}
+          <path d="M174,8 C134,26 98,54 58,92" fill="none" stroke="#6E6342" strokeWidth="1.9" strokeLinecap="round" />
+          <path d="M170,28 C138,44 108,68 78,104" fill="none" stroke="#7A6D48" strokeWidth="1.6" strokeLinecap="round" />
+          <path d="M176,50 C150,58 128,74 108,98" fill="none" stroke="#665C3C" strokeWidth="1.4" strokeLinecap="round" />
+          {/* Lavender buds */}
+          {[
+            [118, 38], [108, 46], [98, 55], [88, 64], [78, 74], [69, 83],
+            [128, 51], [118, 60], [108, 70], [98, 80], [88, 91],
+            [144, 62], [134, 70], [124, 79], [116, 88],
+          ].map(([cx, cy], idx) => (
+            <ellipse
+              key={idx}
+              cx={cx}
+              cy={cy}
+              rx="4.2"
+              ry="2.6"
+              transform={`rotate(-38 ${cx} ${cy})`}
+              fill={idx % 2 === 0 ? '#79608A' : '#967CA8'}
+              opacity="0.92"
+            />
+          ))}
+          {/* Tiny dried chamomile blossom */}
+          <g transform="translate(142,34)">
+            {Array.from({ length: 10 }, (_, i) => (
+              <ellipse
+                key={i}
+                cx="0"
+                cy="-9"
+                rx="2.3"
+                ry="5.5"
+                fill="#F7EFE0"
+                stroke="#C9B799"
+                strokeWidth="0.4"
+                transform={`rotate(${i * 36})`}
+              />
+            ))}
+            <circle cx="0" cy="0" r="4.5" fill="#C98E2E" />
+          </g>
+          {/* Second smaller chamomile blossom */}
+          <g transform="translate(124,20) scale(0.76)">
+            {Array.from({ length: 10 }, (_, i) => (
+              <ellipse
+                key={i}
+                cx="0"
+                cy="-9"
+                rx="2.3"
+                ry="5.5"
+                fill="#F5EBDA"
+                stroke="#C9B799"
+                strokeWidth="0.4"
+                transform={`rotate(${i * 36})`}
+              />
+            ))}
+            <circle cx="0" cy="0" r="4.5" fill="#BE8225" />
+          </g>
+        </svg>
+
+        {/* Vintage brass-nib fountain pen resting gently in lower-left empty margin */}
+        <svg
+          className="no-print"
+          aria-hidden="true"
+          viewBox="0 0 210 44"
+          style={{
+            position: 'absolute',
+            bottom: '18px',
+            left: '16px',
+            width: 'clamp(124px, 28vw, 178px)',
+            height: 'auto',
+            pointerEvents: 'none',
+            zIndex: 4,
+            opacity: 0.88,
+            transform: 'rotate(-8deg)',
+            filter: 'drop-shadow(2px 7px 9px rgba(32, 18, 8, 0.34))',
+          }}
+        >
+          <defs>
+            <linearGradient id="penBarrel" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#463022" />
+              <stop offset="35%" stopColor="#261810" />
+              <stop offset="100%" stopColor="#140C07" />
+            </linearGradient>
+            <linearGradient id="goldNib" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#F5D782" />
+              <stop offset="55%" stopColor="#C99736" />
+              <stop offset="100%" stopColor="#855C18" />
+            </linearGradient>
+          </defs>
+          {/* Dark walnut barrel */}
+          <path d="M10,14 L132,12 C138,12 142,15 142,22 C142,29 138,32 132,32 L10,29 C6,29 4,26 4,22 C4,17 6,14 10,14 Z" fill="url(#penBarrel)" />
+          {/* Brass trim rings */}
+          <rect x="122" y="12" width="6" height="20" rx="1" fill="url(#goldNib)" />
+          <rect x="135" y="14" width="12" height="16" rx="1.5" fill="url(#goldNib)" />
+          {/* Fountain pen gold nib */}
+          <path d="M147,15 C166,15 184,18 202,22 C184,26 166,29 147,29 Z" fill="url(#goldNib)" stroke="#6B4710" strokeWidth="0.6" />
+          <line x1="168" y1="22" x2="201" y2="22" stroke="#3E260A" strokeWidth="0.9" />
+          <circle cx="166" cy="22" r="2" fill="#3E260A" />
+        </svg>
+
+        <div className="parchment-deckle">
         {/* Date stamp */}
         <motion.p
           className="letter-date"
@@ -193,7 +310,7 @@ export function HandwrittenLetter({ reducedMotion = false }: HandwrittenLetterPr
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.9, delay: 0.25 }}
           style={{
-            margin: '2rem 0 0',
+            margin: '2rem 0 3.3rem',
             paddingTop: '1.15rem',
             borderTop: '1px dashed rgba(99, 68, 44, 0.24)',
             fontFamily: 'var(--font-hand)',
@@ -207,5 +324,6 @@ export function HandwrittenLetter({ reducedMotion = false }: HandwrittenLetterPr
         </motion.p>
       </div>
     </article>
+  </div>
   );
 }

@@ -170,9 +170,14 @@ export function FinalMeadow({
         <div style={{ paddingBottom: '0.5rem', flexShrink: 0 }}>
           <AnimatedCat
             mode="waving"
-            speechText={SCENE_COPY.meadow.catFarewell}
+            cycleMessages={[
+              SCENE_COPY.meadow.catFarewell,
+              'Husharuu! ✨',
+              'Stay safe always',
+              'tc, okay?',
+            ]}
             reducedMotion={reducedMotion}
-            size={120}
+            size={124}
           />
         </div>
 
@@ -187,7 +192,7 @@ export function FinalMeadow({
         </div>
       </motion.div>
 
-      {/* Subtle swaying grass silhouette at horizon */}
+      {/* Subtle organic swaying grass blades at horizon */}
       <div
         className="no-print"
         aria-hidden="true"
@@ -196,23 +201,23 @@ export function FinalMeadow({
           left: 0,
           right: 0,
           bottom: 0,
-          height: '62px',
+          height: '58px',
           zIndex: 15,
           pointerEvents: 'none',
           overflow: 'hidden',
         }}
       >
         <svg
-          viewBox="0 0 1200 70"
+          viewBox="0 0 1200 60"
           preserveAspectRatio="none"
           width="100%"
           height="100%"
           className={reducedMotion ? '' : 'grass-sway'}
         >
           <path
-            d="M0,70 L0,46 Q12,26 20,48 Q30,18 38,46 Q52,28 60,50 Q78,12 88,48 Q106,30 116,46 Q134,16 144,48 Q166,28 178,46 Q198,20 212,50 Q232,30 248,48 Q268,14 282,46 Q304,28 320,48 Q340,22 356,48 Q380,32 396,48 Q418,16 434,48 Q458,28 474,48 Q496,20 514,48 Q538,30 554,48 Q576,18 594,48 Q618,28 634,48 Q656,16 674,48 Q696,28 712,48 Q736,22 752,48 Q776,30 792,48 Q816,14 832,48 Q854,28 872,48 Q896,22 912,48 Q934,30 950,48 Q974,16 992,48 Q1016,28 1034,48 Q1058,20 1076,48 Q1098,30 1116,48 Q1142,18 1160,48 Q1182,28 1200,46 L1200,70 Z"
-            fill="#2C2014"
-            opacity="0.72"
+            d="M0,60 L0,48 L12,32 L20,49 L34,26 L44,48 L56,36 L68,50 L82,22 L92,48 L108,34 L118,49 L136,20 L146,48 L162,38 L174,50 L192,24 L204,48 L220,32 L232,50 L250,18 L262,48 L280,36 L292,50 L312,26 L326,48 L342,30 L356,49 L374,22 L386,48 L404,35 L418,50 L438,20 L452,48 L468,34 L482,50 L504,25 L516,48 L534,36 L548,50 L568,18 L580,48 L598,32 L614,50 L634,24 L648,48 L664,36 L680,50 L702,22 L716,48 L734,30 L748,50 L768,26 L782,48 L798,38 L814,50 L836,20 L850,48 L868,34 L884,50 L904,24 L918,48 L936,32 L950,50 L972,18 L986,48 L1004,36 L1020,50 L1042,26 L1056,48 L1074,30 L1090,50 L1112,22 L1128,48 L1146,36 L1164,50 L1182,28 L1200,48 L1200,60 Z"
+            fill="#281C11"
+            opacity="0.62"
           />
         </svg>
       </div>

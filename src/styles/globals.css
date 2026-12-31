@@ -148,18 +148,91 @@ input:focus-visible {
   opacity: 0.7;
 }
 
-/* Paper parchment surface */
+/* Dreamy lavender & golden-lights garden backdrop behind the letter (from user's 2nd image) */
+.garden-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-color: var(--deep-walnut);
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(48, 30, 26, 0.24) 0%,
+      rgba(44, 28, 22, 0.2) 48%,
+      rgba(28, 19, 13, 0.56) 100%
+    ),
+    url('/assets/scenery/garden-bg.jpg');
+  background-size: cover;
+  background-position: center 62%;
+  background-repeat: no-repeat;
+}
+
+/* Layered antique parchment stack wrapper (inspired by 3rd reference photo) */
+.parchment-stack {
+  position: relative;
+  width: 100%;
+  max-width: 676px;
+  margin: 0 auto;
+}
+
+/* Underlying slightly tilted vintage letter sheet */
+.parchment-stack::before {
+  content: '';
+  position: absolute;
+  inset: 8px -6px -8px 8px;
+  background: linear-gradient(155deg, #dcc59e 0%, #c8ac7d 60%, #b59462 100%);
+  border-radius: 3px 6px 5px 4px;
+  border: 1px solid rgba(99, 68, 44, 0.34);
+  transform: rotate(-1.35deg);
+  box-shadow: 0 22px 54px rgba(18, 10, 5, 0.55);
+  z-index: 0;
+}
+
+/* Delicate antique cream lace edge peeking from the left border */
+.parchment-lace-peek {
+  position: absolute;
+  top: 6%;
+  bottom: 8%;
+  left: -14px;
+  width: 24px;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.72;
+  background-image:
+    radial-gradient(circle at 12px 10px, transparent 3px, #eadcc2 3.5px, #eadcc2 6.5px, transparent 7px),
+    radial-gradient(circle at 8px 20px, #dfd0b4 4px, transparent 4.5px);
+  background-size: 20px 20px;
+  filter: drop-shadow(-3px 6px 8px rgba(24, 14, 7, 0.4));
+}
+
+/* Paper parchment surface — warm aged tea-stained aesthetic */
 .parchment-sheet {
   position: relative;
+  z-index: 2;
   background-color: var(--parchment);
   background-image:
-    radial-gradient(ellipse at 18% 12%, rgba(255, 250, 236, 0.65) 0%, transparent 45%),
-    radial-gradient(ellipse at 85% 90%, rgba(196, 160, 108, 0.34) 0%, transparent 50%),
-    linear-gradient(180deg, #f6ebd5 0%, #eee0c3 38%, #ead8b5 72%, #e3cea6 100%);
-  box-shadow: var(--shadow-paper);
+    /* Sunlit dappled golden beam across parchment like the 3rd reference photo */
+    linear-gradient(
+      118deg,
+      rgba(92, 60, 32, 0.16) 0%,
+      rgba(255, 246, 222, 0.48) 28%,
+      rgba(255, 246, 222, 0.12) 48%,
+      rgba(86, 56, 28, 0.18) 66%,
+      rgba(255, 244, 214, 0.34) 84%,
+      rgba(120, 82, 46, 0.2) 100%
+    ),
+    radial-gradient(ellipse at 18% 12%, rgba(255, 250, 236, 0.65) 0%, transparent 46%),
+    radial-gradient(ellipse at 85% 90%, rgba(176, 134, 78, 0.42) 0%, transparent 52%),
+    linear-gradient(180deg, #f4e7cb 0%, #ebd9b6 36%, #e4ce9f 74%, #d9be8d 100%);
+  box-shadow:
+    0 26px 64px rgba(18, 10, 5, 0.56),
+    0 8px 20px rgba(18, 10, 5, 0.36),
+    inset 0 0 92px rgba(154, 114, 62, 0.32),
+    inset 0 0 18px rgba(110, 74, 38, 0.22);
   color: var(--sepia-ink);
   border-radius: 3px 6px 4px 5px / 5px 3px 6px 4px;
-  border: 1px solid rgba(130, 96, 56, 0.28);
+  border: 1px solid rgba(118, 82, 44, 0.42);
+  overflow: hidden;
 }
 
 /* Subtle paper grain & fiber overlay inside parchment */
@@ -169,13 +242,13 @@ input:focus-visible {
   inset: 0;
   pointer-events: none;
   border-radius: inherit;
-  opacity: 0.28;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 260 260' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='0.45'/%3E%3C/svg%3E");
+  opacity: 0.34;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 260 260' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='0.52'/%3E%3C/svg%3E");
   background-size: 240px 240px;
   mix-blend-mode: multiply;
 }
 
-/* Delicate horizontal paper fold creases */
+/* Delicate horizontal paper fold creases + subtle dappled botanical shadow overlay */
 .parchment-sheet::after {
   content: '';
   position: absolute;
@@ -183,27 +256,59 @@ input:focus-visible {
   pointer-events: none;
   border-radius: inherit;
   background:
+    radial-gradient(ellipse 36% 18% at 74% 24%, rgba(72, 46, 22, 0.1) 0%, transparent 72%),
+    radial-gradient(ellipse 42% 20% at 22% 58%, rgba(72, 46, 22, 0.085) 0%, transparent 70%),
     linear-gradient(
       180deg,
       transparent 0%,
       transparent 32.8%,
-      rgba(99, 68, 44, 0.09) 33.2%,
-      rgba(255, 248, 232, 0.22) 33.7%,
+      rgba(99, 68, 44, 0.11) 33.2%,
+      rgba(255, 248, 232, 0.24) 33.7%,
       transparent 34.4%,
       transparent 66.1%,
-      rgba(99, 68, 44, 0.085) 66.5%,
+      rgba(99, 68, 44, 0.1) 66.5%,
       rgba(255, 248, 232, 0.2) 67.1%,
       transparent 67.8%,
       transparent 100%
     );
 }
 
-/* Vintage deckle inner border */
+/* Vintage deckle inner border + faint antique writing lines */
 .parchment-deckle {
   position: relative;
-  border: 1px solid rgba(115, 82, 48, 0.14);
-  padding: clamp(1.75rem, 5vw, 3.6rem) clamp(1.4rem, 5.2vw, 3.9rem);
+  border: 1px solid rgba(115, 82, 48, 0.22);
+  margin: 8px;
+  padding: clamp(1.85rem, 5vw, 3.6rem) clamp(1.45rem, 5.2vw, 3.9rem);
   z-index: 2;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 35px,
+    rgba(115, 82, 48, 0.09) 35.5px,
+    transparent 36px
+  );
+  background-position: 0 18px;
+}
+
+/* Compact note pad has softer lines without heavy corner fold clutter */
+.parchment-note-pad {
+  border-radius: 5px;
+}
+
+/* Warm antique subtle scrollbar for note thread */
+.notes-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(118, 82, 44, 0.36) transparent;
+}
+.notes-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.notes-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(118, 82, 44, 0.34);
+  border-radius: 999px;
+}
+.notes-scroll::-webkit-scrollbar-track {
+  background: transparent;
 }
 
 /* Discreet subtle button style */

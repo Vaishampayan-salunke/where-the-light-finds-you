@@ -266,6 +266,7 @@ export function VintageEnvelope({
             transform: 'translate(-50%, -50%)',
             zIndex: 12,
             pointerEvents: 'none',
+            filter: 'drop-shadow(0 5px 10px rgba(32, 14, 10, 0.42))',
           }}
         >
           {/* Left broken half */}
@@ -286,8 +287,7 @@ export function VintageEnvelope({
             style={{
               position: 'absolute',
               inset: 0,
-              clipPath: 'polygon(0 0, 53% 0, 47% 32%, 55% 63%, 48% 100%, 0 100%)',
-              filter: 'drop-shadow(0 5px 10px rgba(32, 14, 10, 0.5))',
+              clipPath: 'polygon(0 0, 52% 0, 47% 32%, 54% 63%, 48% 100%, 0 100%)',
             }}
           >
             <WaxSealSvg />
@@ -311,8 +311,7 @@ export function VintageEnvelope({
             style={{
               position: 'absolute',
               inset: 0,
-              clipPath: 'polygon(53% 0, 100% 0, 100% 100%, 48% 100%, 55% 63%, 47% 32%)',
-              filter: 'drop-shadow(0 5px 10px rgba(32, 14, 10, 0.5))',
+              clipPath: 'polygon(52% 0, 100% 0, 100% 100%, 48% 100%, 54% 63%, 47% 32%)',
             }}
           >
             <WaxSealSvg />

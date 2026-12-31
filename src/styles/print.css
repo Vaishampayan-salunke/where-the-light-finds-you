@@ -19,8 +19,10 @@
   .film-grain,
   .desk-surface,
   .desk-vignette,
+  .garden-backdrop,
   .meadow-surface,
   .light-rays,
+  .parchment-lace-peek,
   .particles-canvas,
   .butterfly-layer,
   .sunflower-layer,
@@ -46,6 +48,15 @@
     margin: 0 !important;
     padding: 0 !important;
     display: block !important;
+  }
+
+  .parchment-stack {
+    max-width: 100% !important;
+    margin: 0 !important;
+  }
+
+  .parchment-stack::before {
+    display: none !important;
   }
 
   .parchment-sheet {

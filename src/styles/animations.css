@@ -73,7 +73,7 @@
     transform: scaleX(1);
   }
   50% {
-    transform: scaleX(0.32);
+    transform: scaleX(0.62);
   }
 }
 

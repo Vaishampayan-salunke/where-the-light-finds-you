@@ -23,9 +23,16 @@ export const SCENE_COPY = {
   },
   messenger: {
     catGreeting: 'Psst... something special arrived for you!',
+    catLoopMessages: [
+      'Psst... something special arrived for you!',
+      'Husharuu! ✨',
+      'tc, okay?',
+      'Stay safe always',
+      "Don't forget to smile today!",
+    ],
     catTapMessages: [
-      'Meow! So glad you’re here.',
-      'Heehee, that tickles!',
+      'Husharuu! So glad you’re here.',
+      'tc & stay safe always!',
       'Hey! Don’t forget to smile today!',
     ],
     forLine: 'For Bhumii',
@@ -42,6 +49,15 @@ export const SCENE_COPY = {
   letter: {
     continueInvite: 'One last little thing...',
     sunflowerHint: 'Tip: You can tap or gently move the two sunflowers outside the letter.',
+  },
+  notes: {
+    title: 'Little Notes Between Us',
+    subtitle: 'Leave a thought, a smile, or a quick reply right here.',
+    placeholderBhumii: 'Write a little note back to Vaish...',
+    placeholderVaish: 'Write a warm note to Bhumii...',
+    starterMessage:
+      'Whenever you feel like saying anything—even just a word or an emoji—leave it right here. 🤍',
+    sendLabel: 'Leave note',
   },
   meadow: {
     line1: "Whatever this year brings, don't forget to bloom.",

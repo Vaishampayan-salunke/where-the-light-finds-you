@@ -4,6 +4,7 @@ import { SCENE_COPY, SUNFLOWER_MESSAGES } from '../content/letter';
 import { Butterflies } from '../components/Butterflies';
 import { DreamParticles } from '../components/DreamParticles';
 import { HandwrittenLetter } from '../components/HandwrittenLetter';
+import { ReplyBox } from '../components/ReplyBox';
 import { Sunflower } from '../components/Sunflower';
 
 interface LetterSceneProps {
@@ -14,9 +15,12 @@ interface LetterSceneProps {
 
 /**
  * Scene 4 — Handwritten letter reading experience
- * Aged parchment letter in center with comfortable vertical scrolling on mobile.
+ * Set over the dreamy lavender & golden-lights garden backdrop attached by the user,
+ * with larger shimmering golden & blue butterflies drifting outside the letter.
+ * Aged parchment letter in center with layered antique styling, fountain pen & lavender accents.
  * Exactly TWO realistic, animated, moveable (draggable) sunflowers placed
  * cleanly OUTSIDE the letter paper so no words are ever obstructed.
+ * Includes the cozy two-way reply note box right beneath the letter.
  */
 export function LetterScene({
   onContinueToMeadow,
@@ -35,19 +39,30 @@ export function LetterScene({
         overflowX: 'hidden',
       }}
     >
-      {/* Antique desk atmosphere with slowly shifting sunlight */}
-      <div className="desk-surface" aria-hidden="true" />
-      <div className="desk-vignette" aria-hidden="true" />
+      {/* Dreamy lavender & golden fairy-lights garden backdrop */}
+      <div className="garden-backdrop no-print" aria-hidden="true" />
       <div
-        className={`light-rays ${reducedMotion ? '' : 'sunlit-drift'}`}
+        className="no-print"
         aria-hidden="true"
-        style={{ opacity: 0.42 }}
+        style={{
+          position: 'fixed',
+          inset: 0,
+          zIndex: 1,
+          pointerEvents: 'none',
+          background:
+            'radial-gradient(ellipse at 50% 42%, rgba(42, 26, 18, 0.08) 0%, rgba(24, 15, 10, 0.44) 100%)',
+        }}
+      />
+      <div
+        className={`light-rays no-print ${reducedMotion ? '' : 'sunlit-drift'}`}
+        aria-hidden="true"
+        style={{ opacity: 0.48 }}
       />
       <DreamParticles
-        density={24}
+        density={36}
         paused={!isPageVisible}
         reducedMotion={reducedMotion}
-        warmth="soft"
+        warmth="gold"
       />
       <Butterflies reducedMotion={reducedMotion} variant="letter" />
 
@@ -79,15 +94,16 @@ export function LetterScene({
           margin: '0 auto clamp(0.9rem, 2.2vw, 1.4rem)',
           fontFamily: 'var(--font-serif)',
           fontStyle: 'italic',
-          fontSize: '0.9rem',
-          color: 'rgba(248, 221, 164, 0.72)',
+          fontSize: '0.94rem',
+          color: 'rgba(255, 244, 218, 0.9)',
+          textShadow: '0 2px 10px rgba(24, 14, 7, 0.72)',
           letterSpacing: '0.02em',
         }}
       >
         {SCENE_COPY.letter.sunflowerHint}
       </p>
 
-      {/* Main desktop 3-column botanical desk composition: [Sunflower Left] [Letter] [Sunflower Right] */}
+      {/* Main desktop 3-column botanical garden composition: [Sunflower Left] [Letter + Reply] [Sunflower Right] */}
       <div className="letter-layout">
         {/* Left sunflower OUTSIDE the letter */}
         <div className="letter-flower-desktop letter-flower-desktop--left sunflower-layer no-print">
@@ -95,16 +111,19 @@ export function LetterScene({
             <Sunflower
               variant="left"
               message={SUNFLOWER_MESSAGES[0]}
-              size={195}
+              size={205}
               draggable={true}
               reducedMotion={reducedMotion}
             />
           </div>
         </div>
 
-        {/* Center genuine handwritten parchment letter */}
+        {/* Center genuine handwritten parchment letter + reply box */}
         <div style={{ position: 'relative', zIndex: 10, width: '100%', minWidth: 0 }}>
           <HandwrittenLetter reducedMotion={reducedMotion} />
+
+          {/* Two-way vintage reply note pad right below the letter */}
+          <ReplyBox reducedMotion={reducedMotion} />
 
           {/* Invitation to Scene 5 — Towards the light */}
           <motion.div
@@ -114,7 +133,7 @@ export function LetterScene({
             viewport={{ once: true, amount: 0.35 }}
             transition={{ duration: 0.8 }}
             style={{
-              marginTop: 'clamp(2.2rem, 5vw, 3.2rem)',
+              marginTop: 'clamp(2rem, 4.5vw, 2.8rem)',
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'center',
@@ -143,7 +162,7 @@ export function LetterScene({
             <Sunflower
               variant="right"
               message={SUNFLOWER_MESSAGES[1]}
-              size={182}
+              size={192}
               draggable={true}
               reducedMotion={reducedMotion}
             />
@@ -155,10 +174,10 @@ export function LetterScene({
         .letter-layout {
           position: relative;
           z-index: 10;
-          max-width: 1180px;
+          max-width: 1220px;
           margin: 0 auto;
           display: grid;
-          grid-template-columns: minmax(170px, 1fr) minmax(0, 660px) minmax(170px, 1fr);
+          grid-template-columns: minmax(175px, 1fr) minmax(0, 676px) minmax(175px, 1fr);
           gap: clamp(1.2rem, 3vw, 2.75rem);
           align-items: start;
         }
@@ -190,7 +209,7 @@ export function LetterScene({
         @media (max-width: 1040px) {
           .letter-layout {
             grid-template-columns: minmax(0, 1fr);
-            max-width: 660px;
+            max-width: 676px;
           }
           .letter-flower-desktop {
             display: none;

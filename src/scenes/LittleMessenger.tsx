@@ -171,9 +171,9 @@ export function LittleMessenger({
           >
             <AnimatedCat
               mode="sitting"
-              speechText={SCENE_COPY.messenger.catGreeting}
+              cycleMessages={SCENE_COPY.messenger.catLoopMessages}
               reducedMotion={reducedMotion}
-              size={116}
+              size={122}
             />
           </VintageEnvelope>
         </motion.div>
